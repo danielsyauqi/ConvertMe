@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "converters": [
+    {
+      "id": "ffmpeg-mp4-mp3",
+      "name": "Extract Audio (MP3)",
+      "description": "Convert MP4 video to MP3 audio",
+      "source_extensions": ["mp4", "mkv", "mov", "avi"],
+      "target_extension": "mp3",
+      "command": "ffmpeg",
+      "args": [
+        "-i", "{input_file}",
+        "-vn",
+        "-acodec", "libmp3lame",
+        "-q:a", "2",
+        "{output_file}"
+      ]
+    },
+    {
+      "id": "ffmpeg-video-compress",
+      "name": "Compress Video (H.264)",
+      "description": "Compress video to H.264 MP4",
+      "source_extensions": ["mov", "avi", "mkv"],
+      "target_extension": "mp4",
+      "command": "ffmpeg",
+      "args": [
+        "-i", "{input_file}",
+        "-vcodec", "libx264",
+        "-crf", "23",
+        "{output_file}"
+      ]
+    },
+    {
+      "id": "poppler-pdf-to-jpg",
+      "name": "PDF to Images (JPG)",
+      "description": "Convert PDF pages to JPG images",
+      "source_extensions": ["pdf"],
+      "target_extension": "jpg",
+      "command": "pdftoppm",
+      "args": [
+        "-jpeg",
+        "{input_file}",
+        "{output_file_prefix}"
+      ]
+    }
+  ]
+}
